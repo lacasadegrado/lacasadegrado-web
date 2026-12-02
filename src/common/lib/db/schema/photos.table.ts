@@ -42,6 +42,11 @@ export const photos = pgTable(
     /** Printed copy, integer EUR cents. Buying the print includes the digital file. */
     printPriceCents: integer("print_price_cents").notNull().default(0),
     /**
+     * Deadline until this photo can be purchased printed (end of day VET).
+     * Null = unlimited; epoch (1970-01-01) = digital-only.
+     */
+    printAvailableUntil: timestamp("print_available_until", { withTimezone: true }),
+    /**
      * Released for every person tagged in it (a prepaid package photo):
      * they see it clean and download it without buying. Null means for
      * sale. Per-email releases live in `photo_releases`.

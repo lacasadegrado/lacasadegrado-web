@@ -34,6 +34,7 @@ export function EventsTable({ events }: { events: AdminEvent[] }) {
           <TableRow>
             <TableHead>Evento</TableHead>
             <TableHead>Fecha</TableHead>
+            <TableHead>Impresiones</TableHead>
             <TableHead className="text-right">Fotos</TableHead>
             <TableHead>Estado</TableHead>
             <TableHead className="text-right">Acciones</TableHead>
@@ -56,6 +57,17 @@ export function EventsTable({ events }: { events: AdminEvent[] }) {
                   formatDateOnly(event.eventDate)
                 ) : (
                   <span className="text-muted-foreground">Sin fecha</span>
+                )}
+              </TableCell>
+              <TableCell className="whitespace-nowrap">
+                {event.printWindowDays === null ? (
+                  <span className="text-sm text-muted-foreground">Sin límite</span>
+                ) : event.printWindowDays === 0 ? (
+                  <Badge variant="outline">Solo digital</Badge>
+                ) : (
+                  <Badge variant="secondary">
+                    {event.printWindowDays} día{event.printWindowDays === 1 ? "" : "s"}
+                  </Badge>
                 )}
               </TableCell>
               <TableCell className="text-right tabular-nums">

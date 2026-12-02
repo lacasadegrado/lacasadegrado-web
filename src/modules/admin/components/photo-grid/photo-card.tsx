@@ -5,6 +5,11 @@ import { Badge } from "@/common/components/ui/badge"
 import { Button } from "@/common/components/ui/button"
 import { Checkbox } from "@/common/components/ui/checkbox"
 import { cn } from "@/common/lib/utils/cn.util"
+import {
+  formatPrintDeadline,
+  isPrintAvailable,
+  isPrintDisabled,
+} from "@/common/lib/utils/print-window.util"
 import { PURCHASES_PATHS } from "@/modules/purchases/lib/constants/purchases.constants"
 
 import { removeTagAction } from "../../lib/actions/photo.action"
@@ -97,6 +102,24 @@ export function PhotoCard({
               <Badge variant="secondary">
                 {photo.soldCount === 1 ? "Vendida" : `Vendida ×${photo.soldCount}`}
               </Badge>
+            ) : null}
+            {photo.printAvailableUntil ? (
+              isPrintAvailable(photo.printAvailableUntil) ? (
+                <Badge variant="outline" title="Fecha límite para comprarla impresa">
+                  Impresa hasta {formatPrintDeadline(photo.printAvailableUntil)}
+                </Badge>
+              ) : (
+                <Badge
+                  variant="outline"
+                  title={
+                    isPrintDisabled(photo.printAvailableUntil)
+                      ? "Subida sin opción impresa"
+                      : "Plazo de impresión vencido"
+                  }
+                >
+                  Solo digital
+                </Badge>
+              )
             ) : null}
             <DeletePhotoButton
               photoId={photo.id}

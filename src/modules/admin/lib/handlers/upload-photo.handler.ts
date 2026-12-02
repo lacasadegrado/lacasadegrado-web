@@ -74,6 +74,7 @@ export async function completeUploadHandler(request: Request): Promise<Response>
     const result = await completeUpload({
       photoId: parsed.data.photoId,
       eventId: event.id,
+      printWindowDays: event.printWindowDays,
       priceCents: parsed.data.priceCents,
       printPriceCents: parsed.data.printPriceCents,
       filename: parsed.data.name,

@@ -9,6 +9,7 @@ import { orderItems, orders } from "./orders.table";
 import { payments } from "./payments.table";
 import { photoPackages } from "./photo-packages.table";
 import { photoTags, photos } from "./photos.table";
+import { printBatchOrders, printBatches } from "./print-batches.table";
 import { profiles } from "./profiles.table";
 import { supportMessages } from "./support-messages.table";
 
@@ -44,6 +45,26 @@ export const ordersRelations = relations(orders, ({ one, many }) => ({
   items: many(orderItems),
   payments: many(payments),
   entitlements: many(entitlements),
+  printBatchOrders: many(printBatchOrders),
+}));
+
+export const printBatchesRelations = relations(printBatches, ({ one, many }) => ({
+  createdBy: one(profiles, {
+    fields: [printBatches.createdBy],
+    references: [profiles.id],
+  }),
+  orders: many(printBatchOrders),
+}));
+
+export const printBatchOrdersRelations = relations(printBatchOrders, ({ one }) => ({
+  batch: one(printBatches, {
+    fields: [printBatchOrders.batchId],
+    references: [printBatches.id],
+  }),
+  order: one(orders, {
+    fields: [printBatchOrders.orderId],
+    references: [orders.id],
+  }),
 }));
 
 export const orderItemsRelations = relations(orderItems, ({ one }) => ({

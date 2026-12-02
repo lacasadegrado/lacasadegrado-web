@@ -4,6 +4,7 @@ import { and, asc, desc, eq, sql } from "drizzle-orm";
 
 import { db } from "@/common/lib/db";
 import { entitlements, events, photoTags, photos } from "@/common/lib/db/schema";
+import { isPrintAvailable, isPrintDisabled } from "@/common/lib/utils/print-window.util";
 import type { SessionUser } from "@/modules/auth/lib/types/auth.types";
 import { packagePendingForEmail, releasedForEmail } from "@/modules/purchases/lib/utils/photo-release.util";
 
@@ -26,6 +27,7 @@ export async function listGalleryForUser(viewer: SessionUser): Promise<GalleryEv
       height: photos.height,
       priceCents: photos.priceCents,
       printPriceCents: photos.printPriceCents,
+      printAvailableUntil: photos.printAvailableUntil,
       owned: sql<boolean>`${entitlements.id} is not null`,
       released: releasedForEmail(viewer.email),
       packagePending: packagePendingForEmail(viewer.email),
@@ -60,12 +62,18 @@ export async function listGalleryForUser(viewer: SessionUser): Promise<GalleryEv
       };
       byEvent.set(row.eventId, event);
     }
+    const printAvailable = isPrintAvailable(row.printAvailableUntil);
     event.photos.push({
       id: row.photoId,
       width: row.width,
       height: row.height,
       priceCents: row.priceCents,
       printPriceCents: row.printPriceCents,
+      printAvailable,
+      printAvailableUntil:
+        row.printAvailableUntil && !isPrintDisabled(row.printAvailableUntil)
+          ? row.printAvailableUntil.toISOString()
+          : null,
       owned: row.owned,
       released: row.released,
       packagePending: row.packagePending,

@@ -18,3 +18,5 @@ export * from "./package-plans.table";
 export * from "./notifications.table";
 export * from "./rosters.table";
 export * from "./plan-payment-form.table";
+export * from "./print-batches.table";
+export * from "./print-shop-settings.table";

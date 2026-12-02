@@ -8,6 +8,7 @@ import { PHOTO_FORMAT_LABELS, PHOTO_FORMATS } from "@/common/lib/constants/catal
 import type { PhotoFormat } from "@/common/lib/db/schema";
 import { cn } from "@/common/lib/utils/cn.util";
 import { formatEur } from "@/common/lib/utils/money.util";
+import { formatPrintDeadline } from "@/common/lib/utils/print-window.util";
 import { useCart, useCartFormat } from "@/modules/cart/lib/hooks/use-cart.hook";
 
 import { GALLERY_PATHS } from "../../lib/constants/gallery.constants";
@@ -17,6 +18,8 @@ type PhotoCardActionsProps = {
   owned: boolean;
   priceCents: number;
   printPriceCents: number;
+  printAvailable: boolean;
+  printAvailableUntil: string | null;
 };
 
 /**
@@ -24,7 +27,14 @@ type PhotoCardActionsProps = {
  * Tapping an option puts the photo in the cart in that format; tapping
  * the selected option again takes it out. Never both at once.
  */
-export function PhotoCardActions({ photoId, owned, priceCents, printPriceCents }: PhotoCardActionsProps) {
+export function PhotoCardActions({
+  photoId,
+  owned,
+  priceCents,
+  printPriceCents,
+  printAvailable,
+  printAvailableUntil,
+}: PhotoCardActionsProps) {
   const { add, remove, hydrated } = useCart();
   const inCartAs = useCartFormat(photoId);
 
@@ -37,11 +47,16 @@ export function PhotoCardActions({ photoId, owned, priceCents, printPriceCents }
   }
 
   const prices: Record<PhotoFormat, number> = { digital: priceCents, print: printPriceCents };
+  const formats: readonly PhotoFormat[] = printAvailable ? PHOTO_FORMATS : ["digital"];
+  const deadlineLabel =
+    printAvailable && printAvailableUntil
+      ? formatPrintDeadline(new Date(printAvailableUntil))
+      : null;
 
   return (
     <div className="space-y-1.5">
       <div role="group" aria-label="Elige un formato" className="space-y-1.5">
-        {PHOTO_FORMATS.map((format) => {
+        {formats.map((format) => {
           const selected = hydrated && inCartAs === format;
           return (
             <Button
@@ -62,13 +77,23 @@ export function PhotoCardActions({ photoId, owned, priceCents, printPriceCents }
           );
         })}
       </div>
-      <p className="text-[11px] leading-snug text-muted-foreground">
-        {inCartAs
-          ? inCartAs === "print"
+      {printAvailable ? (
+        <p className="text-[11px] leading-snug text-muted-foreground">
+          {inCartAs === "print"
             ? "En el carrito como impresa. Incluye la digital sin costo adicional."
-            : "En el carrito como digital."
-          : "La impresa incluye la digital sin costo adicional."}
-      </p>
+            : inCartAs === "digital"
+              ? "En el carrito como digital."
+              : deadlineLabel
+                ? `Impresa disponible hasta el ${deadlineLabel} (incluye la digital).`
+                : "La impresa incluye la digital sin costo adicional."}
+        </p>
+      ) : hydrated && inCartAs ? (
+        <p className="text-[11px] leading-snug text-muted-foreground">
+          {inCartAs === "print"
+            ? "La opción impresa cerró; pulsa Digital para actualizar tu carrito."
+            : "En el carrito como digital."}
+        </p>
+      ) : null}
     </div>
   );
 }

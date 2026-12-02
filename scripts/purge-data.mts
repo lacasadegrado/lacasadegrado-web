@@ -62,6 +62,7 @@ try {
     (select count(*) from payments)::int as payments,
     (select count(*) from entitlements)::int as entitlements,
     (select count(*) from download_logs)::int as download_logs,
+    (select count(*) from print_batches)::int as print_batches,
     (select count(*) from forms)::int as forms,
     (select count(*) from form_submissions)::int as form_submissions,
     (select count(*) from package_plans)::int as package_plans,
@@ -90,6 +91,7 @@ try {
   await sql.begin(async (tx) => {
     await tx`delete from download_logs`;
     await tx`delete from entitlements`;
+    await tx`delete from print_batches`;
     await tx`delete from payments`;
     await tx`delete from order_items`;
     await tx`delete from orders`;

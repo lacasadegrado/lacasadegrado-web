@@ -122,6 +122,42 @@ export function EventEditDialog({ event }: { event: AdminEvent }) {
             </div>
           </div>
 
+          <div className="space-y-2">
+            <Label htmlFor={`${prefix}-print-window`}>
+              Días para comprar impresas
+            </Label>
+            <Input
+              id={`${prefix}-print-window`}
+              name="printWindowDays"
+              type="number"
+              min={0}
+              max={365}
+              step={1}
+              defaultValue={event.printWindowDays ?? ""}
+              placeholder="Sin límite"
+              aria-invalid={Boolean(errors.printWindowDays) || undefined}
+              aria-describedby={
+                errors.printWindowDays
+                  ? `${prefix}-print-window-error`
+                  : `${prefix}-print-window-hint`
+              }
+            />
+            {errors.printWindowDays ? (
+              <FieldError
+                id={`${prefix}-print-window-error`}
+                message={errors.printWindowDays}
+              />
+            ) : (
+              <p
+                id={`${prefix}-print-window-hint`}
+                className="text-xs text-muted-foreground"
+              >
+                Aplica a las fotos nuevas que subas (0 = solo digital, vacío = sin
+                límite). Las fotos ya subidas mantienen su fecha límite.
+              </p>
+            )}
+          </div>
+
           <div className="flex items-center gap-2">
             <Checkbox
               id={`${prefix}-active`}

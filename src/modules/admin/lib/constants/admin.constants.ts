@@ -27,6 +27,11 @@ export const ADMIN_PATHS = {
   sales: "/admin/sales",
   sale: (orderId: string) => `/admin/sales/${orderId}`,
   prints: "/admin/prints",
+  printOrder: (orderId: string) => `/admin/prints/${orderId}`,
+  printOrderPhotoApi: (orderId: string, photoId: string) =>
+    `/api/admin/prints/${orderId}/photos/${photoId}`,
+  printOrderZipApi: (orderId: string) => `/api/admin/prints/${orderId}/zip`,
+  printBatchZipApi: (batchId: string) => `/api/admin/prints/batches/${batchId}/zip`,
   rates: "/admin/rates",
   paymentMethods: "/admin/payment-methods",
   paymentForm: "/admin/payment-form",

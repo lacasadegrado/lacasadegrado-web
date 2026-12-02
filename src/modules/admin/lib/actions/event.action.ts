@@ -39,6 +39,7 @@ export async function createEventAction(
     institution: formData.get("institution"),
     eventDate: formData.get("eventDate"),
     slug: formData.get("slug"),
+    printWindowDays: formData.get("printWindowDays"),
     isActive: formData.get("isActive"),
   });
   if (!parsed.success) {
@@ -75,6 +76,7 @@ export async function updateEventAction(
     institution: formData.get("institution"),
     eventDate: formData.get("eventDate"),
     slug: formData.get("slug"),
+    printWindowDays: formData.get("printWindowDays"),
     isActive: formData.get("isActive"),
   });
   if (!parsed.success) {

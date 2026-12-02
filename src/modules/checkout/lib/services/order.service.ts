@@ -45,6 +45,13 @@ export async function createOrder(
   const blocked = [...unavailableIds, ...owned];
   if (blocked.length > 0) return { ok: false, reason: "unavailable", unavailableIds: blocked };
 
+  const printUnavailableIds = items
+    .filter((item) => item.printDowngraded)
+    .map((item) => item.id);
+  if (printUnavailableIds.length > 0) {
+    return { ok: false, reason: "print_unavailable", printUnavailableIds };
+  }
+
   const rate = await getCurrentRate();
   if (!rate) return { ok: false, reason: "no_rate" };
 

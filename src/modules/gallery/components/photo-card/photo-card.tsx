@@ -67,6 +67,8 @@ export function PhotoCard({ photo, mode }: PhotoCardProps) {
             owned={photo.owned}
             priceCents={photo.priceCents}
             printPriceCents={photo.printPriceCents}
+            printAvailable={photo.printAvailable}
+            printAvailableUntil={photo.printAvailableUntil}
           />
         ) : mode === "free-download" ? (
           <Button asChild size="sm" className="h-9 w-full">

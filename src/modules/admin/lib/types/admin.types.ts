@@ -10,6 +10,8 @@ export type AdminEvent = {
   /** YYYY-MM-DD, or null when the event has no date yet. */
   eventDate: string | null;
   slug: string;
+  /** Days after upload each photo can be bought printed; null = unlimited, 0 = digital-only. */
+  printWindowDays: number | null;
   isActive: boolean;
   createdAt: Date;
   photoCount: number;
@@ -33,6 +35,8 @@ export type AdminPhoto = {
   priceCents: number;
   /** Printed copy, EUR cents. */
   printPriceCents: number;
+  /** Deadline for print purchases; null = unlimited, epoch = digital-only. */
+  printAvailableUntil: Date | null;
   createdAt: Date;
   /** Entitlements granted for this photo (people who bought it). */
   soldCount: number;

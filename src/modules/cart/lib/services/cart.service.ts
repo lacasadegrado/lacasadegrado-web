@@ -4,6 +4,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 
 import { db } from "@/common/lib/db";
 import { entitlements, events, photoTags, photos } from "@/common/lib/db/schema";
+import { isPrintAvailable } from "@/common/lib/utils/print-window.util";
 import type { SessionUser } from "@/modules/auth/lib/types/auth.types";
 import { packagePendingForEmail, releasedForEmail } from "@/modules/purchases/lib/utils/photo-release.util";
 
@@ -30,6 +31,7 @@ export async function getCartItemsForUser(
       height: photos.height,
       priceCents: photos.priceCents,
       printPriceCents: photos.printPriceCents,
+      printAvailableUntil: photos.printAvailableUntil,
       eventName: events.name,
       owned: sql<boolean>`(${entitlements.id} is not null or ${releasedForEmail(viewer.email)})`,
       packagePending: packagePendingForEmail(viewer.email),
@@ -61,6 +63,9 @@ export async function getCartItemsForUser(
       unavailableIds.push(line.photoId);
       continue;
     }
+    const printAvailable = isPrintAvailable(row.printAvailableUntil);
+    const printDowngraded = line.format === "print" && !printAvailable;
+    const format = printDowngraded ? "digital" : line.format;
     items.push({
       id: row.id,
       width: row.width,
@@ -68,9 +73,11 @@ export async function getCartItemsForUser(
       priceCents: row.priceCents,
       printPriceCents: row.printPriceCents,
       eventName: row.eventName,
+      printAvailable,
+      ...(printDowngraded ? { printDowngraded: true } : {}),
       owned: row.owned,
-      format: line.format,
-      unitPriceCents: line.format === "print" ? row.printPriceCents : row.priceCents,
+      format,
+      unitPriceCents: format === "print" ? row.printPriceCents : row.priceCents,
     });
   }
   return { items, unavailableIds };
