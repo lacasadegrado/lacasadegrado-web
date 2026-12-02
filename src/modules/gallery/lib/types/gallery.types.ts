@@ -10,6 +10,10 @@ export type GalleryPhoto = {
   priceCents: number;
   /** Printed copy price; includes the digital file. */
   printPriceCents: number;
+  /** Whether the photo can still be bought as a print. */
+  printAvailable: boolean;
+  /** ISO deadline for prints (null = unlimited or disabled). */
+  printAvailableUntil: string | null;
   /** The viewer already holds an entitlement for this photo. */
   owned: boolean;
   /** Released to the viewer (package photo): theirs without buying it. */

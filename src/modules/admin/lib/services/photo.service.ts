@@ -32,6 +32,7 @@ export async function listPhotosForEvent(
       height: photos.height,
       priceCents: photos.priceCents,
       printPriceCents: photos.printPriceCents,
+      printAvailableUntil: photos.printAvailableUntil,
       releasedAt: photos.releasedAt,
       isPackage: photos.isPackage,
       createdAt: photos.createdAt,

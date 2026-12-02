@@ -16,6 +16,22 @@ const slugSchema = z
 /** Checkbox inputs arrive as "on" or are absent. */
 const checkboxSchema = z.preprocess((value) => value === "on" || value === "true", z.boolean());
 
+const printWindowDaysSchema = z.preprocess(
+  (value) => {
+    if (value === "" || value === null || value === undefined) return null;
+    return value;
+  },
+  z
+    .union([
+      z.null(),
+      z.coerce
+        .number({ error: "Escribe un número de días válido." })
+        .int({ error: "Escribe un número entero de días." })
+        .min(0, { error: "Usa 0 para solo digital o un número positivo." })
+        .max(365, { error: "Máximo 365 días." }),
+    ]),
+);
+
 export const createEventSchema = z.object({
   name: z.string().trim().min(2, { error: "Escribe el nombre del evento." }).max(120),
   institution: z
@@ -29,6 +45,7 @@ export const createEventSchema = z.object({
     .nullish()
     .transform((value) => value || null),
   slug: slugSchema,
+  printWindowDays: printWindowDaysSchema,
   isActive: checkboxSchema,
 });
 

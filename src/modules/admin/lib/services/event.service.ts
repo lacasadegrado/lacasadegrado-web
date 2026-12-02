@@ -16,6 +16,7 @@ export async function listEvents(): Promise<AdminEvent[]> {
       institution: events.institution,
       eventDate: events.eventDate,
       slug: events.slug,
+      printWindowDays: events.printWindowDays,
       isActive: events.isActive,
       createdAt: events.createdAt,
       photoCount: count(photos.id),
@@ -50,6 +51,7 @@ export async function updateEvent(id: string, input: CreateEventInput): Promise<
       institution: input.institution,
       eventDate: input.eventDate,
       slug: input.slug,
+      printWindowDays: input.printWindowDays,
       isActive: input.isActive,
     })
     .where(eq(events.id, id));
@@ -95,6 +97,7 @@ export async function createEvent(input: CreateEventInput): Promise<{ id: string
       institution: input.institution,
       eventDate: input.eventDate,
       slug: input.slug,
+      printWindowDays: input.printWindowDays,
       isActive: input.isActive,
     })
     .returning({ id: events.id });

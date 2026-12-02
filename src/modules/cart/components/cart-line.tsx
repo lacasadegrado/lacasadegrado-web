@@ -40,7 +40,7 @@ export function CartLine({ item, onRemove, onChangeFormat }: CartLineProps) {
         <p className="truncate text-sm font-medium">{item.eventName}</p>
         {item.owned ? (
           <p className="text-sm text-muted-foreground">Ya es tuya</p>
-        ) : onChangeFormat ? (
+        ) : onChangeFormat && item.printAvailable ? (
           <div className="flex items-center gap-2">
             <label htmlFor={selectId} className="sr-only">
               Formato

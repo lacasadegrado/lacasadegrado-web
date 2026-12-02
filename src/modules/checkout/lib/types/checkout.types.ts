@@ -46,7 +46,12 @@ export type CheckoutQuote = {
 
 export type CreateOrderResult =
   | { ok: true; orderId: string }
-  | { ok: false; reason: "empty" | "unavailable" | "no_rate" | "terms"; unavailableIds?: string[] };
+  | {
+      ok: false;
+      reason: "empty" | "unavailable" | "print_unavailable" | "no_rate" | "terms";
+      unavailableIds?: string[];
+      printUnavailableIds?: string[];
+    };
 
 export type PaymentFormState =
   | { status: "idle" }

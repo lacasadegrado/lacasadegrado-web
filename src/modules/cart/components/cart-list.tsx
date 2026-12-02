@@ -16,7 +16,7 @@ import { CartListSkeleton } from "./cart-list-skeleton";
 
 export function CartList() {
   const { add, remove } = useCart();
-  const { hydrated, lines, items, isLoading, isError, refetch } = useCartItems();
+  const { hydrated, lines, items, downgradedCount, isLoading, isError, refetch } = useCartItems();
 
   if (!hydrated || isLoading) return <CartListSkeleton />;
 
@@ -57,6 +57,15 @@ export function CartList() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div>
+        {downgradedCount > 0 ? (
+          <Alert role="status" className="mb-4">
+            <AlertDescription>
+              {downgradedCount === 1
+                ? "El plazo de impresión de una foto cerró; la pasamos a formato digital."
+                : `El plazo de impresión de ${downgradedCount} fotos cerró; las pasamos a formato digital.`}
+            </AlertDescription>
+          </Alert>
+        ) : null}
         {owned.length > 0 ? (
           <Alert role="status" className="mb-4">
             <AlertDescription>

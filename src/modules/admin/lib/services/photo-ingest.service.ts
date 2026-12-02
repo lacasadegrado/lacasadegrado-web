@@ -12,6 +12,7 @@ import {
   putObject,
 } from "@/common/lib/storage/storage.service";
 import { extensionForImageType } from "@/common/lib/utils/mime.util";
+import { computePrintAvailableUntil } from "@/common/lib/utils/print-window.util";
 
 import { PHOTO_UPLOAD, STORAGE_PREFIXES } from "../constants/admin.constants";
 import { generatePreview } from "./preview.service";
@@ -43,6 +44,7 @@ export async function prepareUpload(input: PrepareInput): Promise<{ photoId: str
 type CompleteInput = {
   photoId: string;
   eventId: string;
+  printWindowDays: number | null;
   priceCents: number;
   printPriceCents: number;
   filename: string;
@@ -99,6 +101,7 @@ export async function completeUpload(input: CompleteInput): Promise<CompleteUplo
       height: derivative.original.height,
       priceCents: input.priceCents,
       printPriceCents: input.printPriceCents,
+      printAvailableUntil: computePrintAvailableUntil(input.printWindowDays),
       releasedAt: input.released ? new Date() : null,
       isPackage: input.isPackage,
     });

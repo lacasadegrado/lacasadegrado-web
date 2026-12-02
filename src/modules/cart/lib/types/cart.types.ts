@@ -20,6 +20,10 @@ export type CartItem = {
   /** Price of the chosen format, straight from the DB. */
   unitPriceCents: number;
   eventName: string;
+  /** Whether the photo can still be bought as a print. */
+  printAvailable: boolean;
+  /** True when the caller asked for `print` after the print window closed. */
+  printDowngraded?: boolean;
   /** Already theirs (bought, or released as a package photo); cannot be bought. */
   owned: boolean;
 };

@@ -423,6 +423,16 @@ Descargar), the cart (`owned` = bought or released, so `createOrder`
 refuses it, prints included) and Personas. Admin: "Liberar" (all tagged /
 chosen emails) and "Quitar liberación" in `BulkActionsBar`, a checkbox in
 the uploader (`released` on complete), "Liberada" badges.
+- Impresiones & print window (2026-12-01, migration 0020): `events.print_window_days`
+  (new events default to 5, 0 = digital-only, null = unlimited; existing events stay
+  null) stamps `photos.print_available_until` at upload end-of-day VET; gallery,
+  cart (downgrades expired print lines to digital) and `createOrder`
+  (`print_unavailable`) enforce it. `/admin/prints/[orderId]` shows only
+  `format = 'print'` photos with clean previews, original download, and order ZIP;
+  `print_batches` + `print_batch_orders` share single or multi-order batches via
+  expiring `/p/[token]` links (no login, noindex; `RESUMEN.txt` + grouped ZIP,
+  WhatsApp, Resend email, revoke/extend); `print_shop_settings` stores default
+  print-shop contact and instructions.
 
 Uploads never pass through a server function (Vercel caps bodies at
 4.5 MB; Next 16's proxy truncates at 10 MB). Photos: POST

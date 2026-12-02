@@ -1,24 +1,46 @@
-import type { OrderStatus, PaymentMethod, PaymentStatus, PhotoFormat, PrintStatus } from "@/common/lib/db/schema";
+import type {
+  OrderStatus,
+  PackagePaymentStatus,
+  PaymentMethod,
+  PaymentStatus,
+  PhotoFormat,
+  PrintStatus,
+} from "@/common/lib/db/schema";
 
-/** One order in Ventas › list. */
+export type SaleKind = "order" | "package";
+
+/** One unified row in Ventas › list (either a photo order or a package payment). */
 export type SaleRow = {
-  orderId: string;
+  kind: SaleKind;
+  id: string;
   createdAt: Date;
   paidAt: Date | null;
   status: OrderStatus;
+  packagePaymentStatus: PackagePaymentStatus | null;
   buyerEmail: string;
   buyerName: string | null;
-  method: PaymentMethod;
+  method: string | null;
   totalCents: number;
-  /** EUR to VES rate snapshotted at checkout. */
+  /** EUR to VES rate snapshotted at checkout or review. */
   eurToVes: number | null;
   itemCount: number;
   printCount: number;
-  /** Event names of the photos, in alphabetical order. */
+  packageName: string | null;
+  installmentsCovered: number | null;
+  planInstallments: number | null;
+  /** Event names, in alphabetical order. */
   eventNames: string[];
 };
 
-export type SalesTotals = { count: number; totalCents: number; photos: number };
+export type SalesTotals = {
+  count: number;
+  totalCents: number;
+  photos: number;
+  prints: number;
+  ordersCount: number;
+  packagesCount: number;
+  packageInstallments: number;
+};
 
 export type SaleItem = {
   photoId: string;
@@ -48,8 +70,17 @@ export type SalePayment = {
   hasProof: boolean;
 };
 
-export type SaleDetail = Omit<SaleRow, "itemCount" | "printCount" | "eventNames"> & {
+export type SaleDetail = {
+  orderId: string;
+  createdAt: Date;
+  paidAt: Date | null;
+  status: OrderStatus;
   buyerId: string;
+  buyerEmail: string;
+  buyerName: string | null;
+  method: PaymentMethod;
+  totalCents: number;
+  eurToVes: number | null;
   printStatus: PrintStatus | null;
   printDeliveredAt: Date | null;
   termsVersion: string | null;

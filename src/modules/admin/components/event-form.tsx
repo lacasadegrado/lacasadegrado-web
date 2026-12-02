@@ -8,6 +8,8 @@ import { Checkbox } from "@/common/components/ui/checkbox"
 import { Input } from "@/common/components/ui/input"
 import { Label } from "@/common/components/ui/label"
 
+import { DEFAULT_PRINT_WINDOW_DAYS } from "@/common/lib/utils/print-window.util"
+
 import { createEventAction } from "../lib/actions/event.action"
 import type { ActionState } from "../lib/types/admin.types"
 import { eventSlug } from "../lib/utils/slug.util"
@@ -139,6 +141,36 @@ function EventFields({ state, action, pending }: EventFieldsProps) {
         ) : (
           <p id="event-slug-hint" className="text-sm text-muted-foreground">
             Se genera solo. Solo letras minúsculas, números y guiones.
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="event-print-window">Días para comprar impresas</Label>
+        <Input
+          id="event-print-window"
+          name="printWindowDays"
+          type="number"
+          min={0}
+          max={365}
+          step={1}
+          defaultValue={String(DEFAULT_PRINT_WINDOW_DAYS)}
+          aria-invalid={Boolean(errors.printWindowDays) || undefined}
+          aria-describedby={
+            errors.printWindowDays
+              ? "event-print-window-error"
+              : "event-print-window-hint"
+          }
+        />
+        {errors.printWindowDays ? (
+          <FieldError
+            id="event-print-window-error"
+            message={errors.printWindowDays}
+          />
+        ) : (
+          <p id="event-print-window-hint" className="text-sm text-muted-foreground">
+            Cada foto subida tendrá estos días para comprarse impresa (luego solo
+            digital). Usa 0 para solo digital o déjalo vacío para sin límite.
           </p>
         )}
       </div>

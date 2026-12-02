@@ -29,8 +29,8 @@ const DEFAULT_METHOD = PAYMENT_METHODS.find((m) => m.enabled)?.id ?? "pago_movil
 export function CheckoutFlow() {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { clear, remove } = useCart();
-  const { hydrated, lines, quote, isLoading, isError, refetch } = useCheckoutQuote();
+  const { clear, add, remove } = useCart();
+  const { hydrated, lines, quote, downgradedCount, isLoading, isError, refetch } = useCheckoutQuote();
   const [method, setMethod] = useState<string>(DEFAULT_METHOD);
   const [message, setMessage] = useState<string | null>(null);
   const [acceptTerms, setAcceptTerms] = useState(false);
@@ -52,6 +52,14 @@ export function CheckoutFlow() {
         void queryClient.invalidateQueries({ queryKey: CHECKOUT_QUERY_KEYS.all });
         setMessage(
           "Algunas fotos ya no están disponibles y las quitamos del carrito. Revisa el total antes de continuar.",
+        );
+        return;
+      }
+      if (result.reason === "print_unavailable") {
+        for (const id of result.printUnavailableIds ?? []) add(id, "digital");
+        void queryClient.invalidateQueries({ queryKey: CHECKOUT_QUERY_KEYS.all });
+        setMessage(
+          "El plazo de impresión de algunas fotos acaba de cerrar y las pasamos a formato digital. Revisa el nuevo total antes de continuar.",
         );
         return;
       }
@@ -124,6 +132,15 @@ export function CheckoutFlow() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="space-y-8">
+        {downgradedCount > 0 ? (
+          <Alert role="status">
+            <AlertDescription>
+              {downgradedCount === 1
+                ? "El plazo de impresión de una foto cerró; la pasamos a formato digital y actualizamos el total."
+                : `El plazo de impresión de ${downgradedCount} fotos cerró; las pasamos a formato digital y actualizamos el total.`}
+            </AlertDescription>
+          </Alert>
+        ) : null}
         <section aria-labelledby="items-heading">
           <h2 id="items-heading" className="text-base font-semibold">
             {items.length} foto{items.length === 1 ? "" : "s"}
