@@ -38,10 +38,10 @@ export function buildWatermarkSvg({ width, height }: WatermarkOptions): string {
   const scale = lockupWidth / lockupUnitWidth;
   const lockupHeight = Math.round(lockupUnitHeight * scale);
 
-  // Tight spacing; the second row is shifted half a tile (brick layout),
+  // Balanced spacing; the second row is shifted half a tile (brick layout),
   // so there is no clean diagonal lane to crop along.
-  const tileWidth = Math.round(lockupWidth * 1.18);
-  const tileHeight = Math.round(lockupHeight * 3.8);
+  const tileWidth = Math.round(lockupWidth * 1.55);
+  const tileHeight = Math.round(lockupHeight * 5.8);
   // Dark outline under a white fill, both opaque inside one group opacity,
   // so overlaps never stack. Width in path units, ~2.5px (half shows).
   const outline = (Math.max(2, lockupWidth / 150) / scale).toFixed(2);
@@ -72,7 +72,7 @@ export function buildWatermarkSvg({ width, height }: WatermarkOptions): string {
       ${line2Letters ? `<path d="${line2Letters}" transform="translate(233, -225.27)"/>` : ""}
     </g>
   </defs>
-  <g opacity="0.55" transform="translate(${Math.round(width / 2)}, ${Math.round(height / 2)}) rotate(-30)">
+  <g opacity="0.28" transform="translate(${Math.round(width / 2)}, ${Math.round(height / 2)}) rotate(-30)">
     <g fill="#1A1A1A" stroke="#1A1A1A" stroke-width="${outline}" stroke-linejoin="round">${grid}</g>
     <g fill="#FFFFFF">${grid}</g>
   </g>
